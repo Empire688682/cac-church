@@ -1,0 +1,49 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --color-gold: #8B6914;
+  --color-gold-light: #C9960C;
+  --color-brown: #4A2B00;
+  --color-cream: #F9F4E8;
+  --color-green: #2A6B3A;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #0a0a0a;
+    --foreground: #ededed;
+  }
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: rgb(12, 12, 12);
+}
+
+body {
+  background-color: rgb(12, 12, 12);
+  color: rgba(7, 7, 7, 0.5);
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+@keyframes scroll {
+  0% {
+    transform: translateX(100%);
+  }
+
+  100% {
+    transform: translateX(-100%);
+  }
+}
+
+.animate-scroll {
+  animation: scroll 20s linear infinite;
+}
+
+@media screen and (max-width: 500px) {
+  .animate-scroll {
+    animation: scroll 20s linear infinite;
+  }
+}
