@@ -5,121 +5,246 @@ import { useRouter } from "next/navigation";
 import { portalConfig, siteConfig } from "@/config/site";
 import type { PortalRole } from "@/config/site";
 import Button from "@/components/ui/Button";
-import Input from "@/components/ui/Input";
 
 export default function LoginPage() {
   const router = useRouter();
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
+  const [showPass, setShowPass] = useState(false);
   const [loading, setLoading] = useState(false);
 
   const handleLogin = (e: React.FormEvent) => {
     e.preventDefault();
     if (!email || !password) return;
-
     setLoading(true);
-    setTimeout(() => {
-      setLoading(false);
-      // Default to youth on manual submit for standard flow
-      router.push("/portal/youth");
-    }, 1000);
+    setTimeout(() => { setLoading(false); router.push("/portal/youth"); }, 1000);
   };
 
   const handleQuickLogin = (role: PortalRole) => {
     setLoading(true);
-    setTimeout(() => {
-      setLoading(false);
-      router.push(`/portal/${role}`);
-    }, 500);
+    setTimeout(() => { setLoading(false); router.push(`/portal/${role}`); }, 500);
   };
 
   return (
-    <div className="min-h-screen bg-[var(--navy-950)] text-white flex flex-col items-center justify-center p-4 relative overflow-hidden">
-      {/* Decorative gradients */}
-      <div className="absolute top-0 left-0 w-96 h-96 bg-gold-500/5 rounded-full blur-3xl pointer-events-none -translate-x-20 -translate-y-20" />
-      <div className="absolute bottom-0 right-0 w-96 h-96 bg-blue-500/5 rounded-full blur-3xl pointer-events-none translate-x-20 translate-y-20" />
+    <div
+      className="min-h-screen flex items-center justify-center p-4 sm:p-6 relative overflow-hidden"
+      style={{ background: "var(--color-bg)" }}
+    >
+      {/* Decorative blobs */}
+      <div
+        className="absolute top-[-10%] left-[-5%] w-72 sm:w-96 h-72 sm:h-96 rounded-full pointer-events-none"
+        style={{
+          background: "radial-gradient(circle, rgba(201,150,12,0.12) 0%, transparent 70%)",
+          filter: "blur(40px)",
+        }}
+      />
+      <div
+        className="absolute bottom-[-10%] right-[-5%] w-72 sm:w-96 h-72 sm:h-96 rounded-full pointer-events-none"
+        style={{
+          background: "radial-gradient(circle, rgba(30,74,133,0.15) 0%, transparent 70%)",
+          filter: "blur(40px)",
+        }}
+      />
 
-      {/* Main card */}
-      <div className="w-full max-w-md bg-[var(--navy-900)] border border-white/5 rounded-3xl p-6 md:p-8 shadow-2xl relative z-10 animate-fade-in-up">
-        {/* Header */}
-        <div className="text-center mb-6">
-          <Link href="/" className="inline-flex items-center gap-2 mb-3">
-            <div className="w-10 h-10 rounded-full bg-gradient-to-br from-gold-400 to-gold-600 flex items-center justify-center text-navy-900 font-extrabold text-lg">
-              ✝
-            </div>
-            <span className="font-extrabold text-lg tracking-tight text-white">{siteConfig.shortName}</span>
-          </Link>
-          <h2 className="text-xl font-bold text-white tracking-tight">Welcome Back to Fellowship</h2>
-          <p className="text-xs text-white/55 mt-1">Access the secure CAC Member Portal</p>
-        </div>
+      {/* Card */}
+      <div
+        className="relative z-10 w-full max-w-md rounded-3xl shadow-2xl overflow-hidden animate-fade-in-up"
+        style={{
+          background: "var(--color-surface)",
+          border: "1.5px solid var(--color-border)",
+        }}
+      >
+        {/* Gold top accent */}
+        <div className="h-1 w-full" style={{ background: "linear-gradient(90deg, #C9960C, #E5AA0E, #C9960C)" }} />
 
-        {/* Form */}
-        <form onSubmit={handleLogin} className="space-y-4 mb-6">
-          <div>
-            <label className="block text-[10px] font-bold text-white/50 uppercase mb-1">Email Address</label>
-            <Input
-              type="email"
-              placeholder="e.g. member@cacchurch.ng"
-              value={email}
-              onChange={(e) => setEmail(e.target.value)}
-              required
-            />
-          </div>
-
-          <div>
-            <label className="block text-[10px] font-bold text-white/50 uppercase mb-1">Secret Password</label>
-            <Input
-              type="password"
-              placeholder="••••••••"
-              value={password}
-              onChange={(e) => setPassword(e.target.value)}
-              required
-            />
-          </div>
-
-          <div className="flex items-center justify-between text-xs font-semibold">
-            <label className="flex items-center gap-1.5 cursor-pointer text-white/60 hover:text-white transition-colors">
-              <input type="checkbox" className="rounded border-white/10 bg-white/5 accent-gold-500" />
-              <span>Remember me</span>
-            </label>
-            <Link href="/auth/forgot-password" className="text-gold-400 hover:underline">Forgot password?</Link>
-          </div>
-
-          <Button type="submit" variant="primary" fullWidth disabled={loading}>
-            {loading ? "Verifying Credentials..." : "Access My Dashboard"}
-          </Button>
-        </form>
-
-        {/* Divider */}
-        <div className="relative flex py-2 items-center mb-6">
-          <div className="flex-grow border-t border-white/5"></div>
-          <span className="flex-shrink mx-3 text-[10px] font-bold uppercase tracking-wider text-white/30">Quick Demo Access</span>
-          <div className="flex-grow border-t border-white/5"></div>
-        </div>
-
-        {/* Demo Roles Grid */}
-        <div className="grid grid-cols-2 gap-2 max-h-48 overflow-y-auto pr-1">
-          {Object.entries(portalConfig).map(([key, val]) => (
-            <button
-              key={key}
-              onClick={() => handleQuickLogin(key as PortalRole)}
-              disabled={loading}
-              className="flex items-center gap-2 p-2.5 rounded-xl border border-white/5 hover:border-gold-500/40 bg-white/5 hover:bg-gold-500/10 text-left transition-all group shrink-0"
-            >
-              <span className="text-lg group-hover:scale-115 transition-transform">{val.emoji}</span>
-              <div className="min-w-0 flex-1">
-                <p className="text-xs font-bold text-white group-hover:text-gold-400 transition-colors leading-tight truncate">{val.label}</p>
-                <p className="text-[9px] text-white/45 truncate mt-0.5">{val.ageRange}</p>
+        <div className="p-6 sm:p-8">
+          {/* Header */}
+          <div className="text-center mb-7">
+            <Link href="/" className="inline-flex items-center gap-2.5 mb-4 group">
+              <div
+                className="w-11 h-11 rounded-full flex items-center justify-center font-black text-xl shadow-lg group-hover:scale-110 transition-transform"
+                style={{
+                  background: "linear-gradient(135deg, #C9960C, #E5AA0E)",
+                  color: "#050d1a",
+                }}
+              >
+                ✝
               </div>
-            </button>
-          ))}
-        </div>
+              <span className="font-extrabold text-xl tracking-tight" style={{ color: "var(--color-text)" }}>
+                {siteConfig.shortName}
+              </span>
+            </Link>
+            <h1
+              className="text-2xl sm:text-3xl font-extrabold tracking-tight mb-1"
+              style={{ color: "var(--color-text)" }}
+            >
+              Welcome Back
+            </h1>
+            <p className="text-sm" style={{ color: "var(--color-text-muted)" }}>
+              Access the secure CAC Member Portal
+            </p>
+          </div>
 
-        {/* Register link */}
-        <p className="text-center text-xs font-semibold text-white/50 mt-6 pt-4 border-t border-white/5">
-          New to the fellowship?{" "}
-          <Link href="/auth/register" className="text-gold-400 hover:underline">Create Account</Link>
-        </p>
+          {/* Login Form */}
+          <form onSubmit={handleLogin} className="space-y-5 mb-6">
+            {/* Email */}
+            <div>
+              <label
+                htmlFor="login-email"
+                className="block text-xs font-bold uppercase tracking-wide mb-1.5"
+                style={{ color: "var(--color-text-muted)" }}
+              >
+                Email Address
+              </label>
+              <div className="relative">
+                <span className="absolute left-3 top-1/2 -translate-y-1/2 text-base" style={{ color: "var(--color-text-muted)" }}>
+                  ✉️
+                </span>
+                <input
+                  id="login-email"
+                  type="email"
+                  placeholder="member@cacchurch.ng"
+                  value={email}
+                  onChange={e => setEmail(e.target.value)}
+                  required
+                  className="form-input pl-10 w-full"
+                  style={{ height: "2.75rem" }}
+                />
+              </div>
+            </div>
+
+            {/* Password */}
+            <div>
+              <div className="flex items-center justify-between mb-1.5">
+                <label
+                  htmlFor="login-password"
+                  className="block text-xs font-bold uppercase tracking-wide"
+                  style={{ color: "var(--color-text-muted)" }}
+                >
+                  Password
+                </label>
+                <Link
+                  href="/auth/forgot-password"
+                  className="text-xs font-bold hover:underline"
+                  style={{ color: "var(--color-gold)" }}
+                >
+                  Forgot password?
+                </Link>
+              </div>
+              <div className="relative">
+                <span className="absolute left-3 top-1/2 -translate-y-1/2 text-base" style={{ color: "var(--color-text-muted)" }}>
+                  🔒
+                </span>
+                <input
+                  id="login-password"
+                  type={showPass ? "text" : "password"}
+                  placeholder="••••••••"
+                  value={password}
+                  onChange={e => setPassword(e.target.value)}
+                  required
+                  className="form-input pl-10 pr-14 w-full"
+                  style={{ height: "2.75rem" }}
+                />
+                <button
+                  type="button"
+                  onClick={() => setShowPass(p => !p)}
+                  className="absolute right-3 top-1/2 -translate-y-1/2 text-xs font-bold px-2 py-0.5 rounded transition-colors"
+                  style={{ color: "var(--color-text-muted)" }}
+                  aria-label="Toggle password visibility"
+                >
+                  {showPass ? "HIDE" : "SHOW"}
+                </button>
+              </div>
+            </div>
+
+            {/* Remember me */}
+            <label className="flex items-center gap-2.5 cursor-pointer select-none w-fit">
+              <input
+                type="checkbox"
+                id="remember-me"
+                className="w-4 h-4 rounded cursor-pointer accent-[#C9960C]"
+              />
+              <span className="text-sm font-medium" style={{ color: "var(--color-text-muted)" }}>
+                Remember me
+              </span>
+            </label>
+
+            <Button type="submit" variant="primary" fullWidth size="lg" disabled={loading}>
+              {loading ? (
+                <span className="flex items-center gap-2">
+                  <span className="w-4 h-4 border-2 border-current border-t-transparent rounded-full animate-spin" />
+                  Verifying…
+                </span>
+              ) : "Access My Dashboard"}
+            </Button>
+          </form>
+
+          {/* Divider */}
+          <div className="flex items-center gap-3 mb-5">
+            <div className="flex-1 h-px" style={{ background: "var(--color-border)" }} />
+            <span
+              className="text-[10px] font-bold uppercase tracking-widest whitespace-nowrap"
+              style={{ color: "var(--color-text-faint)" }}
+            >
+              Quick Demo Access
+            </span>
+            <div className="flex-1 h-px" style={{ background: "var(--color-border)" }} />
+          </div>
+
+          {/* Demo roles grid */}
+          <div className="grid grid-cols-2 gap-2 max-h-52 overflow-y-auto pr-1">
+            {Object.entries(portalConfig).map(([key, val]) => (
+              <button
+                key={key}
+                onClick={() => handleQuickLogin(key as PortalRole)}
+                disabled={loading}
+                className="flex items-center gap-2.5 p-2.5 rounded-xl text-left transition-all duration-200 group"
+                style={{
+                  background: "var(--color-surface-raised)",
+                  border: "1.5px solid var(--color-border)",
+                  cursor: loading ? "not-allowed" : "pointer",
+                  opacity: loading ? 0.5 : 1,
+                }}
+                onMouseEnter={e => {
+                  (e.currentTarget as HTMLButtonElement).style.borderColor = "rgba(201,150,12,0.5)";
+                  (e.currentTarget as HTMLButtonElement).style.background = "rgba(201,150,12,0.07)";
+                }}
+                onMouseLeave={e => {
+                  (e.currentTarget as HTMLButtonElement).style.borderColor = "var(--color-border)";
+                  (e.currentTarget as HTMLButtonElement).style.background = "var(--color-surface-raised)";
+                }}
+              >
+                <span className="text-xl flex-shrink-0">{val.emoji}</span>
+                <div className="min-w-0">
+                  <p className="text-xs font-bold truncate" style={{ color: "var(--color-text)" }}>
+                    {val.label}
+                  </p>
+                  <p className="text-[10px] truncate mt-0.5" style={{ color: "var(--color-text-muted)" }}>
+                    {val.ageRange}
+                  </p>
+                </div>
+              </button>
+            ))}
+          </div>
+
+          {/* Register link */}
+          <p
+            className="text-center text-xs font-semibold mt-6 pt-5"
+            style={{
+              color: "var(--color-text-muted)",
+              borderTop: "1px solid var(--color-border)",
+            }}
+          >
+            New to the fellowship?{" "}
+            <Link
+              href="/auth/register"
+              className="font-bold hover:underline"
+              style={{ color: "var(--color-gold)" }}
+            >
+              Create Account
+            </Link>
+          </p>
+        </div>
       </div>
     </div>
   );

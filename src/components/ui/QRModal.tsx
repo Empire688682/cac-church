@@ -23,7 +23,7 @@ export default function QRModal({ open, onClose, value, title = "Scan to Mark At
           width: 240,
           margin: 2,
           color: { dark: "#0A1628", light: "#FFFFFF" },
-        }, (err) => {
+        }, (err: any) => {
           if (!err) setGenerated(true);
         });
       }

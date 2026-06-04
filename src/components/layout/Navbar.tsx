@@ -20,6 +20,7 @@ export default function Navbar() {
   const pathname     = usePathname();
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [isDark, setIsDark] = useState(true);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 20);
@@ -29,13 +30,32 @@ export default function Navbar() {
 
   useEffect(() => { setMobileOpen(false); }, [pathname]);
 
+  // Track theme changes via MutationObserver
+  useEffect(() => {
+    const check = () => {
+      setIsDark(document.documentElement.getAttribute("data-theme") !== "light");
+    };
+    check();
+    const observer = new MutationObserver(check);
+    observer.observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
+    return () => observer.disconnect();
+  }, []);
+
+  const isHomepage = pathname === "/";
+  const useWhiteText = isDark || (isHomepage && !scrolled);
+
+  const lightScrolled = !isDark && scrolled;
+  const darkScrolled  = isDark  && scrolled;
+
   return (
     <>
       <header
         className={cn(
           "fixed top-0 left-0 right-0 z-40 transition-all duration-300",
-          scrolled
-            ? "bg-[var(--navy-900)]/95 backdrop-blur-md shadow-navy border-b border-white/5"
+          darkScrolled
+            ? "bg-[#0a1628]/95 backdrop-blur-md shadow-navy border-b border-white/5"
+            : lightScrolled
+            ? "bg-white/95 backdrop-blur-md shadow-sm border-b border-black/8"
             : "bg-transparent"
         )}
       >
@@ -46,10 +66,16 @@ export default function Navbar() {
               ✝
             </div>
             <div className="leading-tight">
-              <div className="text-white font-bold text-base tracking-tight group-hover:text-gold-300 transition-colors">
+              <div className={cn(
+                "font-bold text-base tracking-tight transition-colors",
+                useWhiteText ? "text-white group-hover:text-gold-300" : "text-navy-900 group-hover:text-gold-600"
+              )}>
                 {siteConfig.shortName}
               </div>
-              <div className="text-white/50 text-[10px] tracking-widest uppercase hidden sm:block">
+              <div className={cn(
+                "text-[10px] tracking-widest uppercase hidden sm:block",
+                useWhiteText ? "text-white/50" : "text-navy-800/60"
+              )}>
                 Christ Apostolic Church
               </div>
             </div>
@@ -64,8 +90,12 @@ export default function Navbar() {
                 className={cn(
                   "px-3.5 py-2 rounded-lg text-sm font-medium transition-all",
                   pathname === link.href
-                    ? "text-gold-300 bg-white/8"
-                    : "text-white/70 hover:text-white hover:bg-white/8"
+                    ? useWhiteText
+                      ? "text-gold-300 bg-white/8"
+                      : "text-gold-600 bg-gold-500/10"
+                    : useWhiteText
+                    ? "text-white/70 hover:text-white hover:bg-white/8"
+                    : "text-navy-800/70 hover:text-navy-900 hover:bg-navy-900/6"
                 )}
               >
                 {link.label}
@@ -73,8 +103,8 @@ export default function Navbar() {
             ))}
           </div>
 
-          {/* Right side */}
-          <div className="flex items-center gap-2">
+          {/* Right side — gap-3 ensures toggle never overlaps Member Login */}
+          <div className="flex items-center gap-3">
             <ThemeToggle />
             <Link
               href="/auth/login"
@@ -86,7 +116,12 @@ export default function Navbar() {
             {/* Hamburger */}
             <button
               id="mobile-menu-btn"
-              className="lg:hidden w-9 h-9 rounded-lg flex items-center justify-center text-white/70 hover:text-white hover:bg-white/10 transition-all"
+              className={cn(
+                "lg:hidden w-9 h-9 rounded-lg flex items-center justify-center transition-all",
+                useWhiteText
+                  ? "text-white/70 hover:text-white hover:bg-white/10"
+                  : "text-navy-800/70 hover:text-navy-900 hover:bg-navy-900/8"
+              )}
               onClick={() => setMobileOpen(o => !o)}
               aria-label="Toggle menu"
             >
@@ -106,7 +141,12 @@ export default function Navbar() {
       {mobileOpen && (
         <div className="fixed inset-0 z-30 lg:hidden">
           <div className="absolute inset-0 bg-black/60 backdrop-blur-sm" onClick={() => setMobileOpen(false)} />
-          <div className="absolute top-16 left-0 right-0 bg-navy-900 border-b border-white/10 animate-slide-right px-4 py-4">
+          <div className={cn(
+            "absolute top-16 left-0 right-0 border-b animate-slide-right px-4 py-4",
+            isDark
+              ? "bg-navy-900 border-white/10"
+              : "bg-white border-black/8 shadow-lg"
+          )}>
             <div className="flex flex-col gap-1">
               {navLinks.map(link => (
                 <Link
@@ -115,8 +155,8 @@ export default function Navbar() {
                   className={cn(
                     "px-4 py-3 rounded-xl text-base font-medium transition-all",
                     pathname === link.href
-                      ? "text-gold-300 bg-white/8"
-                      : "text-white/70 hover:text-white hover:bg-white/8"
+                      ? isDark ? "text-gold-300 bg-white/8" : "text-gold-600 bg-gold-500/10"
+                      : isDark ? "text-white/70 hover:text-white hover:bg-white/8" : "text-navy-800/70 hover:text-navy-900 hover:bg-navy-900/6"
                   )}
                 >
                   {link.label}

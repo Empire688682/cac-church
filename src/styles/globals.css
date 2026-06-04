@@ -2,48 +2,268 @@
 @tailwind components;
 @tailwind utilities;
 
-:root {
-  --color-gold: #8B6914;
-  --color-gold-light: #C9960C;
+/* ─── Design Tokens (Dark Mode — default) ─── */
+:root,
+[data-theme="dark"] {
+  --color-gold: #C9960C;
+  --color-gold-light: #E5AA0E;
   --color-brown: #4A2B00;
   --color-cream: #F9F4E8;
   --color-green: #2A6B3A;
+
+  /* Navy palette */
+  --navy-950: #050d1a;
+  --navy-900: #0a1628;
+  --navy-800: #0f2040;
+
+  /* Semantic surface tokens */
+  --color-bg:             #050d1a;
+  --color-bg-alt:         #0a1628;
+  --color-surface:        #0a1628;
+  --color-surface-raised: #0f2040;
+  --color-border:         rgba(255,255,255,0.08);
+
+  /* Text tokens */
+  --color-text:           #f0f4ff;
+  --color-text-muted:     rgba(210,220,240,0.55);
+  --color-text-faint:     rgba(210,220,240,0.30);
+  --color-text-subtle:    rgba(210,220,240,0.40);
+
+  /* Input-specific */
+  --input-bg:             #0a1628;
+  --input-border:         rgba(255,255,255,0.12);
+  --input-text:           #f0f4ff;
+  --input-placeholder:    rgba(210,220,240,0.40);
+
+  /* Hero */
+  --hero-bg-from: #050d1a;
+  --hero-bg-via:  #0a1628;
+  --hero-bg-to:   #0f2040;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+/* ─── Light Mode Overrides ─── */
+[data-theme="light"] {
+  --navy-950: #ffffff;
+  --navy-900: #f7f8fc;
+  --navy-800: #eef0f8;
+
+  --color-bg:             #f7f8fc;
+  --color-bg-alt:         #eef0f8;
+  --color-surface:        #ffffff;
+  --color-surface-raised: #f0f2fa;
+  --color-border:         rgba(15,27,80,0.10);
+
+  --color-text:           #0f1b35;
+  --color-text-muted:     rgba(15,27,53,0.65);
+  --color-text-faint:     rgba(15,27,53,0.40);
+  --color-text-subtle:    rgba(15,27,53,0.50);
+
+  --input-bg:             #ffffff;
+  --input-border:         rgba(15,27,53,0.15);
+  --input-text:           #0f1b35;
+  --input-placeholder:    rgba(15,27,53,0.40);
+
+  /* Hero */
+  --hero-bg-from: #0a1628;
+  --hero-bg-via:  #0f2040;
+  --hero-bg-to:   #142a55;
 }
 
+/* ─── Base Styles ─── */
 html {
   scroll-behavior: smooth;
-  background-color: rgb(12, 12, 12);
 }
 
 body {
-  background-color: rgb(12, 12, 12);
-  color: rgba(7, 7, 7, 0.5);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: var(--color-bg);
+  color: var(--color-text);
+  font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  transition: background-color 0.25s ease, color 0.25s ease;
+  -webkit-font-smoothing: antialiased;
 }
 
+/* ─── Hero & Glow Utilities ─── */
+.bg-hero {
+  background: linear-gradient(
+    135deg,
+    var(--hero-bg-from) 0%,
+    var(--hero-bg-via) 40%,
+    var(--hero-bg-to) 70%,
+    #1a2a4a 100%
+  );
+}
+
+.hero-glow {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(80px);
+  pointer-events: none;
+}
+
+/* ─── Text Gradient ─── */
+.text-gradient-gold {
+  background: linear-gradient(135deg, #C9960C, #F5C842);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* ─── Card ─── */
+.card {
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: 1rem;
+  box-shadow: 0 2px 16px rgba(0,0,0,0.06);
+}
+
+/* ─── Badge ─── */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  padding: 0.25rem 0.75rem;
+  border-radius: 9999px;
+  font-size: 0.6875rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.badge-gold {
+  background-color: rgba(201,150,12,0.15);
+  border: 1px solid rgba(201,150,12,0.30);
+  color: #a07208;
+}
+
+[data-theme="dark"] .badge-gold {
+  color: #F5C842;
+}
+
+/* ─── Form Utilities ─── */
+.form-label {
+  display: block;
+  font-size: 0.6875rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--color-text-muted);
+  margin-bottom: 0.25rem;
+}
+
+.form-input {
+  width: 100%;
+  height: 2.625rem;
+  padding: 0 0.875rem;
+  background-color: var(--input-bg);
+  border: 1.5px solid var(--input-border);
+  border-radius: 0.75rem;
+  color: var(--input-text);
+  font-size: 0.875rem;
+  font-weight: 500;
+  outline: none;
+  transition: border-color 0.18s ease, box-shadow 0.18s ease;
+}
+
+.form-input::placeholder {
+  color: var(--input-placeholder);
+}
+
+.form-input:focus {
+  border-color: var(--color-gold);
+  box-shadow: 0 0 0 3px rgba(201, 150, 12, 0.18);
+}
+
+/* ─── Button System ─── */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  border-radius: 0.75rem;
+  font-weight: 700;
+  cursor: pointer;
+  border: none;
+  transition: all 0.18s ease;
+  white-space: nowrap;
+}
+.btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  transform: none !important;
+}
+.btn-primary {
+  background: linear-gradient(135deg, #C9960C, #E5AA0E);
+  color: #050d1a;
+}
+.btn-primary:hover:not(:disabled) {
+  transform: translateY(-1px);
+  box-shadow: 0 6px 24px rgba(201,150,12,0.40);
+}
+.btn-navy {
+  background-color: var(--color-surface-raised);
+  color: var(--color-text);
+  border: 1.5px solid var(--color-border);
+}
+.btn-navy:hover:not(:disabled) {
+  transform: translateY(-1px);
+}
+.btn-outline {
+  background: transparent;
+  color: var(--color-text-muted);
+  border: 1.5px solid var(--color-border);
+}
+.btn-outline:hover:not(:disabled) {
+  border-color: var(--color-gold);
+  color: var(--color-gold);
+}
+.btn-ghost {
+  background: transparent;
+  color: var(--color-text-muted);
+}
+.btn-ghost:hover:not(:disabled) {
+  background: var(--color-surface-raised);
+  color: var(--color-text);
+}
+.btn-danger {
+  background-color: #dc2626;
+  color: #fff;
+}
+.btn-danger:hover:not(:disabled) {
+  background-color: #b91c1c;
+  transform: translateY(-1px);
+}
+.btn-sm  { padding: 0.35rem 0.875rem; font-size: 0.8125rem; }
+.btn-md  { padding: 0.55rem 1.25rem;  font-size: 0.875rem; }
+.btn-lg  { padding: 0.7rem 1.75rem;   font-size: 1rem; }
+.btn-xl  { padding: 0.875rem 2rem;    font-size: 1.0625rem; }
+
+/* ─── Container ─── */
+.container-app {
+  width: 100%;
+  max-width: 1280px;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 1.25rem;
+  padding-right: 1.25rem;
+}
+@media (min-width: 640px) {
+  .container-app { padding-left: 2rem; padding-right: 2rem; }
+}
+
+/* ─── Scroll ticker ─── */
 @keyframes scroll {
-  0% {
-    transform: translateX(100%);
-  }
-
-  100% {
-    transform: translateX(-100%);
-  }
+  0%   { transform: translateX(100%); }
+  100% { transform: translateX(-100%); }
 }
-
 .animate-scroll {
   animation: scroll 20s linear infinite;
 }
 
-@media screen and (max-width: 500px) {
-  .animate-scroll {
-    animation: scroll 20s linear infinite;
-  }
+/* ─── Pulse gold ─── */
+@keyframes pulseGold {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(201,150,12,0.4); }
+  50%       { box-shadow: 0 0 0 8px rgba(201,150,12,0); }
+}
+.animate-pulse-gold {
+  animation: pulseGold 2s ease-in-out infinite;
 }

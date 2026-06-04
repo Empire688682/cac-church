@@ -4,7 +4,7 @@ import { contributionTypes } from "@/config/site";
 import { formatNaira, generateRef } from "@/lib/utils/currency";
 import type { Contribution } from "@/types";
 import Button from "@/components/ui/Button";
-import Input from "@/components/ui/Input";
+import Input, { Select } from "@/components/ui/Input";
 import ReceiptModal from "@/components/ui/ReceiptModal";
 
 export default function GivePage() {
@@ -32,7 +32,7 @@ export default function GivePage() {
         userName: name || "Anonymous Donor",
         type: contribType,
         typeLabel: contributionTypes[contribType].label,
-        amount: parsedAmount,
+        amount: parsedAmount * 100, // convert plain Naira to kobo as per Contribution spec
         date: new Date().toISOString().split("T")[0],
         reference: generateRef(),
         notes: notes || undefined,
@@ -52,25 +52,30 @@ export default function GivePage() {
     }, 1500);
   };
 
+  const selectOptions = Object.entries(contributionTypes).map(([key, val]) => ({
+    value: key,
+    label: `${val.icon} ${val.label}`,
+  }));
+
   return (
-    <div className="bg-[var(--navy-950)] text-white min-h-screen py-16 px-4 md:px-8 flex flex-col gap-12 animate-fade-in-up">
+    <div className="bg-[var(--color-bg)] text-[var(--color-text)] min-h-screen py-16 px-4 md:px-8 flex flex-col gap-12 animate-fade-in-up">
       {/* Header */}
       <div className="text-center max-w-2xl mx-auto flex flex-col gap-4">
-        <span className="text-xs font-bold uppercase tracking-widest text-gold-500">Secure Giving</span>
-        <h1 className="text-3xl md:text-5xl font-extrabold tracking-tight">Support God&apos;s Work</h1>
-        <p className="text-sm text-white/70">
+        <span className="text-xs font-bold uppercase tracking-widest text-[var(--color-gold)]">Secure Giving</span>
+        <h1 className="text-3xl md:text-5xl font-extrabold tracking-tight text-[var(--color-text)]">Support God&apos;s Work</h1>
+        <p className="text-sm text-[var(--color-text-muted)]">
           &quot;Each of you should give what you have decided in your heart to give, not reluctantly or under compulsion, for God loves a cheerful giver.&quot; — 2 Corinthians 9:7
         </p>
       </div>
 
       {/* Checkout Form */}
-      <div className="max-w-md mx-auto w-full bg-[var(--navy-900)] border border-white/5 p-6 rounded-3xl shadow-2xl relative">
-        <h3 className="font-bold text-lg mb-4 text-white">Online Contributions Form</h3>
+      <div className="max-w-md mx-auto w-full bg-[var(--color-surface)] border border-[var(--color-border)] p-6 rounded-3xl shadow-2xl relative">
+        <h3 className="font-bold text-lg mb-4 text-[var(--color-text)]">Online Contributions Form</h3>
 
         <form onSubmit={handleSubmit} className="space-y-4">
           <div>
-            <label className="block text-[10px] font-bold text-white/50 uppercase mb-1">Your Full Name</label>
             <Input
+              label="Your Full Name"
               type="text"
               placeholder="e.g. Ngozi Chidinma"
               value={name}
@@ -80,8 +85,8 @@ export default function GivePage() {
           </div>
 
           <div>
-            <label className="block text-[10px] font-bold text-white/50 uppercase mb-1">Email Address</label>
             <Input
+              label="Email Address"
               type="email"
               placeholder="e.g. chidinma@example.com"
               value={email}
@@ -92,23 +97,17 @@ export default function GivePage() {
 
           <div className="grid grid-cols-2 gap-4">
             <div>
-              <label className="block text-[10px] font-bold text-white/50 uppercase mb-1">Category</label>
-              <select
+              <Select
+                label="Category"
                 value={contribType}
                 onChange={(e) => setContribType(e.target.value as keyof typeof contributionTypes)}
-                className="w-full h-10 px-3 rounded-xl border border-white/10 bg-[var(--navy-950)] text-white text-sm font-semibold outline-none focus:border-gold-500 transition-colors"
-              >
-                {Object.entries(contributionTypes).map(([key, val]) => (
-                  <option key={key} value={key} className="bg-[var(--navy-950)]">
-                    {val.icon} {val.label}
-                  </option>
-                ))}
-              </select>
+                options={selectOptions}
+              />
             </div>
 
             <div>
-              <label className="block text-[10px] font-bold text-white/50 uppercase mb-1">Amount (₦)</label>
               <Input
+                label="Amount (₦)"
                 type="number"
                 placeholder="₦5,000"
                 value={amount}
@@ -120,8 +119,8 @@ export default function GivePage() {
           </div>
 
           <div>
-            <label className="block text-[10px] font-bold text-white/50 uppercase mb-1">Payment Notes (Optional)</label>
             <Input
+              label="Payment Notes (Optional)"
               type="text"
               placeholder="e.g. Building expansion seed"
               value={notes}

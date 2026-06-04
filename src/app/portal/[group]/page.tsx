@@ -1,4 +1,5 @@
 import React from "react";
+import { cn } from "@/lib/utils/cn";
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import type { PortalRole } from "@/config/site";
@@ -12,10 +13,10 @@ import {
   mockEvents,
   mockContributions,
 } from "@/lib/mock/data";
-import { formatNaira, formatNGNCompact } from "@/lib/utils/currency";
+import { formatNaira } from "@/lib/utils/currency";
 import { formatDate } from "@/lib/utils/date";
 import { requirePortalAccess } from "@/lib/auth/guards";
-import Chart from "@/components/ui/Chart";
+import DashboardCharts from "@/components/ui/DashboardCharts";
 
 interface PageProps {
   params: Promise<{ group: string }>;
@@ -168,12 +169,11 @@ export default async function PortalDashboardPage({ params }: PageProps) {
               Active YTD
             </span>
           </div>
-          <Chart
-            data={contributionChartData}
-            type="bar"
-            color="gold"
+          {/* DashboardCharts is a client component — it owns the formatter functions */}
+          <DashboardCharts
+            contributionData={contributionChartData}
+            attendanceData={attendanceChartData}
             roleColor={cfg.color}
-            valueFormatter={(val) => formatNGNCompact(val)}
           />
         </div>
 
@@ -201,18 +201,16 @@ export default async function PortalDashboardPage({ params }: PageProps) {
             </div>
           </div>
 
-          {/* Weekly Attendance Rate Chart */}
+          {/* Weekly Attendance Rate — rendered inside DashboardCharts above */}
           <div className="rounded-2xl border border-[var(--color-border)] bg-[var(--color-surface)] p-5 flex flex-col gap-3">
             <div>
               <h3 className="font-bold text-[var(--color-text)]">Recent Attendance</h3>
               <p className="text-xs text-[var(--color-text-muted)]">Weekly attendance rate over the last 12 weeks</p>
             </div>
-            <Chart
-              data={attendanceChartData}
-              type="area"
-              color="navy"
-              valueFormatter={(val) => `${val}%`}
-              height={140}
+            <DashboardCharts
+              contributionData={[]}
+              attendanceData={attendanceChartData}
+              roleColor={cfg.color}
             />
           </div>
         </div>

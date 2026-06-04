@@ -1,7 +1,7 @@
 "use client";
 import React, { useState } from "react";
 import Button from "@/components/ui/Button";
-import Input from "@/components/ui/Input";
+import Input, { Textarea } from "@/components/ui/Input";
 
 interface PrayerRequest {
   id: string;
@@ -66,28 +66,28 @@ export default function PrayerPage() {
   };
 
   return (
-    <div className="bg-[var(--navy-950)] text-white min-h-screen py-16 px-4 md:px-8 flex flex-col gap-12 animate-fade-in-up">
+    <div className="bg-[var(--color-bg)] text-[var(--color-text)] min-h-screen py-16 px-4 md:px-8 flex flex-col gap-12 animate-fade-in-up">
       {/* Header */}
       <div className="text-center max-w-2xl mx-auto flex flex-col gap-4">
-        <span className="text-xs font-bold uppercase tracking-widest text-gold-500">Prayer Fellowship</span>
-        <h1 className="text-3xl md:text-5xl font-extrabold tracking-tight">The Congregation Prayer Wall</h1>
-        <p className="text-sm text-white/70">
+        <span className="text-xs font-bold uppercase tracking-widest text-[var(--color-gold)]">Prayer Fellowship</span>
+        <h1 className="text-3xl md:text-5xl font-extrabold tracking-tight text-[var(--color-text)]">The Congregation Prayer Wall</h1>
+        <p className="text-sm text-[var(--color-text-muted)]">
           &quot;For where two or three gather in my name, there am I with them.&quot; — Matthew 18:20. Post requests or join in intercession.
         </p>
       </div>
 
       <div className="max-w-5xl mx-auto grid grid-cols-1 lg:grid-cols-3 gap-8 w-full items-start">
         {/* Form */}
-        <div className="lg:col-span-1 bg-[var(--navy-900)] border border-white/5 p-6 rounded-3xl shadow-xl flex flex-col gap-4">
+        <div className="lg:col-span-1 bg-[var(--color-surface)] border border-[var(--color-border)] p-6 rounded-3xl shadow-xl flex flex-col gap-4">
           <div>
-            <h3 className="font-bold text-white text-base">Submit Request</h3>
-            <p className="text-xs text-white/50">Add your request to the public prayer ledger</p>
+            <h3 className="font-bold text-[var(--color-text)] text-base">Submit Request</h3>
+            <p className="text-xs text-[var(--color-text-muted)]">Add your request to the public prayer ledger</p>
           </div>
 
           <form onSubmit={handleSubmit} className="space-y-4">
             <div>
-              <label className="block text-[10px] font-bold text-white/50 uppercase mb-1">Your Name</label>
               <Input
+                label="Your Name"
                 type="text"
                 placeholder="e.g. Adebayo Olamide"
                 value={name}
@@ -98,26 +98,24 @@ export default function PrayerPage() {
             </div>
 
             <div className="flex items-center gap-1.5 text-xs font-semibold">
-              <label className="flex items-center gap-1.5 cursor-pointer text-white/60 hover:text-white transition-colors">
+              <label className="flex items-center gap-1.5 cursor-pointer text-[var(--color-text-muted)] hover:text-[var(--color-text)] transition-colors">
                 <input
                   type="checkbox"
                   checked={anonymous}
                   onChange={(e) => setAnonymous(e.target.checked)}
-                  className="rounded border-white/10 bg-white/5 accent-gold-500"
+                  className="rounded border-[var(--color-border)] bg-[var(--color-surface-raised)] accent-[var(--color-gold)]"
                 />
                 <span>Submit anonymously</span>
               </label>
             </div>
 
             <div>
-              <label className="block text-[10px] font-bold text-white/50 uppercase mb-1">Prayer Request</label>
-              <textarea
+              <Textarea
+                label="Prayer Request"
                 placeholder="Type your prayer request here..."
                 value={request}
                 onChange={(e) => setRequest(e.target.value)}
                 required
-                rows={4}
-                className="w-full p-3 rounded-xl border border-white/10 bg-[var(--navy-950)] text-white text-sm font-semibold outline-none focus:border-gold-500 transition-colors placeholder:text-white/20"
               />
             </div>
 
@@ -129,39 +127,39 @@ export default function PrayerPage() {
 
         {/* Wall */}
         <div className="lg:col-span-2 flex flex-col gap-4">
-          <h3 className="font-bold text-lg text-white mb-2">Intercession Ledger</h3>
+          <h3 className="font-bold text-lg text-[var(--color-text)] mb-2">Intercession Ledger</h3>
 
           <div className="flex flex-col gap-4">
             {requests.map((r) => (
               <div
                 key={r.id}
-                className="p-5 rounded-2xl border border-white/5 bg-white/5 hover:border-gold-500/25 transition-all flex flex-col gap-3 group"
+                className="p-5 rounded-2xl border border-[var(--color-border)] bg-[var(--color-surface)] hover:border-[var(--color-gold)]/25 transition-all flex flex-col gap-3 group"
               >
                 <div className="flex items-center justify-between">
                   <div className="flex items-center gap-2">
-                    <span className="w-8 h-8 rounded-full bg-gold-500 text-navy-950 font-bold flex items-center justify-center text-xs">
+                    <span className="w-8 h-8 rounded-full bg-gradient-to-br from-gold-400 to-gold-600 text-navy-950 font-bold flex items-center justify-center text-xs">
                       {r.name.charAt(0)}
                     </span>
-                    <span className="font-bold text-xs text-white">{r.name}</span>
+                    <span className="font-bold text-xs text-[var(--color-text)]">{r.name}</span>
                   </div>
-                  <span className="text-[10px] text-white/40">{r.date}</span>
+                  <span className="text-[10px] text-[var(--color-text-muted)]">{r.date}</span>
                 </div>
 
-                <p className="text-xs text-white/75 leading-relaxed">
+                <p className="text-xs text-[var(--color-text-muted)] leading-relaxed">
                   {r.request}
                 </p>
 
-                <div className="border-t border-white/5 pt-3 flex justify-between items-center mt-1">
-                  <span className="text-[10px] text-white/40 font-semibold font-mono">
+                <div className="border-t border-[var(--color-border)] pt-3 flex justify-between items-center mt-1">
+                  <span className="text-[10px] text-[var(--color-text-muted)] font-semibold font-mono">
                     🙏 {r.prayersCount} prayers offered
                   </span>
 
                   <button
-                    onClick={() => handleToggleRsvp && handlePray(r.id)}
+                    onClick={() => handlePray(r.id)}
                     className={`px-3 py-1 rounded text-xs font-bold transition-all border ${
                       r.hasPrayed
-                        ? "bg-gold-500 text-navy-950 border-transparent"
-                        : "bg-white/5 text-white/70 border-white/10 hover:bg-white/10"
+                        ? "bg-[var(--color-gold)] text-navy-950 border-transparent"
+                        : "bg-[var(--color-surface-raised)] text-[var(--color-text-muted)] border-[var(--color-border)] hover:bg-[var(--color-surface)]"
                     }`}
                   >
                     {r.hasPrayed ? "✓ Amen, Prayed!" : "Offer Amen"}

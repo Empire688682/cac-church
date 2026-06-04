@@ -34,7 +34,6 @@ function PortalCard({ roleKey, cfg }: { roleKey: string; cfg: typeof portalConfi
         border: `1px solid ${cfg.bgFrom}33`,
       }}
     >
-      {/* Background glow */}
       <div
         className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-300"
         style={{ background: `radial-gradient(circle at top left, ${cfg.bgFrom}20, transparent 70%)` }}
@@ -70,51 +69,96 @@ export default function HomePage() {
 
   return (
     <div className="overflow-x-hidden">
+
       {/* ══════════ HERO ══════════ */}
       <section className="bg-hero min-h-screen flex items-center relative overflow-hidden">
         {/* Glows */}
         <div className="hero-glow w-[600px] h-[600px] bg-gold-500/10 -top-40 -right-40" />
         <div className="hero-glow w-[400px] h-[400px] bg-blue-500/8 bottom-0 -left-20" />
-
         {/* Floating crosses */}
         <div className="absolute top-1/4 right-1/4 text-gold-500/10 text-8xl animate-float select-none">✝</div>
         <div className="absolute bottom-1/4 right-1/3 text-gold-500/5 text-5xl animate-float delay-300 select-none">✝</div>
 
         <div className="container-app relative z-10 pt-28 pb-20">
-          <div className="max-w-3xl">
-            {/* Eyebrow */}
-            <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-gold-500/15 border border-gold-500/30 text-gold-300 text-sm font-semibold mb-8 animate-fade-in">
-              <span className="w-2 h-2 rounded-full bg-gold-400 animate-pulse" />
-              Welcome to Christ Apostolic Church
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-center">
+
+            {/* ── Left column: Church info card ── */}
+            <div className="order-2 lg:order-1 animate-fade-in-up delay-200">
+              <div className="relative rounded-3xl overflow-hidden border border-white/10 bg-white/5 backdrop-blur-sm p-8 flex flex-col gap-6">
+                {/* Gold accent bar */}
+                <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-gold-500 via-gold-300 to-gold-600" />
+
+                {/* Cross icon */}
+                <div className="w-16 h-16 rounded-2xl bg-gradient-to-br from-gold-400 to-gold-600 flex items-center justify-center text-navy-900 text-3xl font-black shadow-gold">
+                  ✝
+                </div>
+
+                <div>
+                  <h2 className="text-2xl font-black text-white mb-1">Christ Apostolic Church</h2>
+                  <p className="text-white/60 text-sm leading-relaxed">
+                    A Spirit-filled community rooted in faith, love, and God&apos;s transforming power —
+                    reaching souls and building lives for over 90 years.
+                  </p>
+                </div>
+
+                {/* Service schedule */}
+                <div className="space-y-2.5">
+                  <p className="text-xs font-bold text-gold-400 uppercase tracking-widest">Service Schedule</p>
+                  {[
+                    { day: "Sunday",    time: "7:00 AM & 10:30 AM", label: "Worship Service" },
+                    { day: "Wednesday", time: "6:00 PM",            label: "Bible Study"     },
+                    { day: "Friday",    time: "6:00 PM",            label: "Prayer Night"    },
+                  ].map(s => (
+                    <div key={s.day} className="flex items-center justify-between py-2.5 border-b border-white/8 last:border-0">
+                      <div>
+                        <span className="text-white font-semibold text-sm">{s.day}</span>
+                        <span className="text-white/40 text-xs ml-2">{s.label}</span>
+                      </div>
+                      <span className="text-gold-300 text-sm font-bold">{s.time}</span>
+                    </div>
+                  ))}
+                </div>
+
+                {/* Quick stats */}
+                <div className="grid grid-cols-3 gap-3 pt-2">
+                  {churchStats.slice(0, 3).map(s => (
+                    <div key={s.label} className="text-center bg-white/5 rounded-xl p-3">
+                      <div className="text-xl font-black text-gradient-gold">
+                        <Counter value={s.value} suffix={s.suffix} />
+                      </div>
+                      <p className="text-[10px] text-white/50 mt-0.5 uppercase tracking-wide">{s.label}</p>
+                    </div>
+                  ))}
+                </div>
+              </div>
             </div>
 
-            <h1 className="text-5xl sm:text-6xl lg:text-7xl font-black text-white leading-[1.05] tracking-tight animate-fade-in-up">
-              A Place of
-              <span className="block text-gradient-gold">Faith, Family</span>
-              & Transformation
-            </h1>
+            {/* ── Right column: Headline + CTA ── */}
+            <div className="order-1 lg:order-2">
+              <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-gold-500/15 border border-gold-500/30 text-gold-300 text-sm font-semibold mb-8 animate-fade-in">
+                <span className="w-2 h-2 rounded-full bg-gold-400 animate-pulse" />
+                Welcome to Christ Apostolic Church
+              </div>
 
-            <p className="mt-6 text-lg text-white/60 max-w-xl leading-relaxed animate-fade-in-up delay-200">
-              Join our Spirit-filled community where lives are changed, destinies are fulfilled,
-              and God&apos;s word is proclaimed with power and love.
-            </p>
+              <h1 className="text-5xl sm:text-6xl lg:text-7xl font-black text-white leading-[1.05] tracking-tight animate-fade-in-up">
+                A Place of
+                <span className="block text-gradient-gold">Faith, Family</span>
+                &amp; Transformation
+              </h1>
 
-            <div className="flex flex-wrap gap-4 mt-8 animate-fade-in-up delay-300">
-              <Link href="/auth/login" className="btn btn-primary btn-lg animate-pulse-gold">
-                🔑 Access Member Portal
-              </Link>
-              <Link href="/about" className="btn btn-outline btn-lg border-white/20 text-white hover:border-gold-400 hover:text-gold-300">
-                Learn More →
-              </Link>
-            </div>
+              <p className="mt-6 text-lg text-white/60 max-w-xl leading-relaxed animate-fade-in-up delay-200">
+                Join our Spirit-filled community where lives are changed, destinies are fulfilled,
+                and God&apos;s word is proclaimed with power and love.
+              </p>
 
-            {/* Service times pills */}
-            <div className="flex flex-wrap gap-2 mt-10 animate-fade-in-up delay-400">
-              {["Sun 7:00 AM & 10:30 AM", "Wed 6:00 PM Bible Study", "Fri 6:00 PM Prayer Night"].map(t => (
-                <span key={t} className="px-3 py-1.5 rounded-full bg-white/8 border border-white/10 text-white/60 text-xs">
-                  🕐 {t}
-                </span>
-              ))}
+              <div className="flex flex-wrap gap-4 mt-8 animate-fade-in-up delay-300">
+                <Link href="/auth/login" className="btn btn-primary btn-lg animate-pulse-gold">
+                  🔑 Access Member Portal
+                </Link>
+                <Link href="/about" className="btn btn-outline btn-lg border-white/20 text-white hover:border-gold-400 hover:text-gold-300">
+                  Learn More →
+                </Link>
+              </div>
             </div>
           </div>
         </div>
@@ -134,7 +178,7 @@ export default function HomePage() {
           <div className="grid grid-cols-2 lg:grid-cols-4 gap-8">
             {churchStats.map((s, i) => (
               <div key={s.label} className={`text-center animate-fade-in-up delay-${(i + 1) * 100}`}>
-                <div className="text-4xl font-black text-gradient-gold font-tabular">
+                <div className="text-4xl font-black text-gradient-gold">
                   <Counter value={s.value} suffix={s.suffix} />
                 </div>
                 <p className="text-sm text-[var(--color-text-muted)] mt-1 font-medium">{s.label}</p>
@@ -184,7 +228,6 @@ export default function HomePage() {
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
             {mockSermons.slice(0, 3).map((s, i) => (
               <Card key={s.id} variant="interactive" padding="none" className={`animate-fade-in-up delay-${(i + 1) * 100} overflow-hidden`}>
-                {/* Thumbnail placeholder */}
                 <div className="h-40 bg-gradient-to-br from-navy-800 to-navy-600 relative flex items-center justify-center">
                   <div className="text-5xl opacity-30">🎙️</div>
                   <div className="absolute bottom-3 right-3 bg-black/60 text-white text-xs px-2 py-1 rounded-md font-mono">
@@ -212,22 +255,30 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* ══════════ UPCOMING EVENTS ══════════ */}
-      <section className="py-20 bg-[var(--navy-900)]">
+      {/* ══════════ UPCOMING EVENTS ══════════
+          Uses bg-hero (dark navy gradient) so text stays white in both themes */}
+      <section className="py-20 bg-hero">
         <div className="container-app">
           <div className="flex items-end justify-between mb-10">
             <div>
-              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-gold-500/15 border border-gold-500/30 text-gold-300 text-xs font-semibold mb-2">📅 Events</span>
+              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-gold-500/15 border border-gold-500/30 text-gold-300 text-xs font-semibold mb-2">
+                📅 Events
+              </span>
               <h2 className="text-3xl font-black text-white">Upcoming Programmes</h2>
             </div>
-            <Link href="/events" className="text-sm text-gold-400 hover:text-gold-300 font-semibold hidden sm:block">View all →</Link>
+            <Link href="/events" className="text-sm text-gold-400 hover:text-gold-300 font-semibold hidden sm:block">
+              View all →
+            </Link>
           </div>
 
           <div className="space-y-4">
             {mockEvents.slice(0, 4).map((ev, i) => {
               const days = daysUntil(ev.date);
               return (
-                <div key={ev.id} className={`flex items-center gap-5 p-4 rounded-2xl bg-white/5 border border-white/8 hover:bg-white/8 transition-all cursor-pointer animate-fade-in-up delay-${(i + 1) * 100}`}>
+                <div
+                  key={ev.id}
+                  className={`flex items-center gap-5 p-4 rounded-2xl bg-white/5 border border-white/8 hover:bg-white/10 transition-all cursor-pointer animate-fade-in-up delay-${(i + 1) * 100}`}
+                >
                   <div className="text-center w-14 shrink-0">
                     <div className="text-2xl font-black text-gold-400">{days}</div>
                     <div className="text-[10px] text-white/40 uppercase tracking-wide">days away</div>
@@ -271,13 +322,12 @@ export default function HomePage() {
                 </div>
               </div>
             </div>
-            {/* Dots */}
             <div className="flex justify-center gap-2 mt-5">
               {testimonials.map((_, i) => (
                 <button
                   key={i}
                   onClick={() => setActiveTestimonial(i)}
-                  className={`w-2 h-2 rounded-full transition-all ${i === activeTestimonial ? "bg-gold-500 w-6" : "bg-[var(--color-border)]"}`}
+                  className={`h-2 rounded-full transition-all ${i === activeTestimonial ? "bg-gold-500 w-6" : "w-2 bg-[var(--color-border)]"}`}
                 />
               ))}
             </div>
@@ -305,6 +355,7 @@ export default function HomePage() {
           </div>
         </div>
       </section>
+
     </div>
   );
 }

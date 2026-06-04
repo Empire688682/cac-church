@@ -4,180 +4,352 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { portalConfig, siteConfig } from "@/config/site";
 import Button from "@/components/ui/Button";
-import Input from "@/components/ui/Input";
 
 export default function RegisterPage() {
   const router = useRouter();
   const [step, setStep] = useState(1);
   const [loading, setLoading] = useState(false);
 
-  // Form fields
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
+  const [showPass, setShowPass] = useState(false);
   const [group, setGroup] = useState("youth");
 
   const handleNext = (e: React.FormEvent) => {
     e.preventDefault();
     if (step < 2) {
-      setStep(prev => prev + 1);
+      setStep(2);
     } else {
       setLoading(true);
-      setTimeout(() => {
-        setLoading(false);
-        setStep(3);
-      }, 1000);
+      setTimeout(() => { setLoading(false); setStep(3); }, 1200);
     }
   };
 
-  const handleFinalize = () => {
-    router.push(`/portal/${group}`);
-  };
+  const handleFinalize = () => router.push(`/portal/${group}`);
+
+  const steps = [
+    { id: 1, label: "Account" },
+    { id: 2, label: "Fellowship" },
+    { id: 3, label: "Done" },
+  ];
 
   return (
-    <div className="min-h-screen bg-[var(--navy-950)] text-white flex flex-col items-center justify-center p-4 relative overflow-hidden">
-      {/* Visual background accents */}
-      <div className="absolute top-0 right-0 w-96 h-96 bg-gold-500/5 rounded-full blur-3xl pointer-events-none translate-x-20 -translate-y-20" />
-      <div className="absolute bottom-0 left-0 w-96 h-96 bg-blue-500/5 rounded-full blur-3xl pointer-events-none -translate-x-20 translate-y-20" />
+    <div
+      className="min-h-screen flex items-center justify-center p-4 sm:p-6 relative overflow-hidden"
+      style={{ background: "var(--color-bg)" }}
+    >
+      {/* Decorative blobs */}
+      <div
+        className="absolute top-[-10%] right-[-5%] w-72 sm:w-96 h-72 sm:h-96 rounded-full pointer-events-none"
+        style={{
+          background: "radial-gradient(circle, rgba(201,150,12,0.12) 0%, transparent 70%)",
+          filter: "blur(40px)",
+        }}
+      />
+      <div
+        className="absolute bottom-[-10%] left-[-5%] w-72 sm:w-96 h-72 sm:h-96 rounded-full pointer-events-none"
+        style={{
+          background: "radial-gradient(circle, rgba(30,74,133,0.15) 0%, transparent 70%)",
+          filter: "blur(40px)",
+        }}
+      />
 
-      {/* Register container */}
-      <div className="w-full max-w-md bg-[var(--navy-900)] border border-white/5 rounded-3xl p-6 md:p-8 shadow-2xl relative z-10 animate-fade-in-up">
-        {/* Header */}
-        <div className="text-center mb-6">
-          <Link href="/" className="inline-flex items-center gap-2 mb-3">
-            <div className="w-10 h-10 rounded-full bg-gradient-to-br from-gold-400 to-gold-600 flex items-center justify-center text-navy-900 font-extrabold text-lg">
-              ✝
-            </div>
-            <span className="font-extrabold text-lg tracking-tight text-white">{siteConfig.shortName}</span>
-          </Link>
-          <h2 className="text-xl font-bold text-white tracking-tight">Create Fellowship Account</h2>
-          <p className="text-xs text-white/55 mt-1">Join the digital congregation platform</p>
-        </div>
+      {/* Card */}
+      <div
+        className="relative z-10 w-full max-w-md rounded-3xl shadow-2xl overflow-hidden animate-fade-in-up"
+        style={{
+          background: "var(--color-surface)",
+          border: "1.5px solid var(--color-border)",
+        }}
+      >
+        {/* Gold top accent line */}
+        <div className="h-1 w-full" style={{ background: "linear-gradient(90deg, #C9960C, #E5AA0E, #C9960C)" }} />
 
-        {/* Progress Tracker */}
-        {step < 3 && (
-          <div className="flex items-center gap-3 mb-6 bg-white/5 border border-white/5 p-3 rounded-2xl">
-            {[1, 2].map((s) => (
-              <div key={s} className="flex-1 flex items-center gap-2">
-                <span className={`w-5 h-5 rounded-full flex items-center justify-center text-[10px] font-bold ${
-                  step >= s ? "bg-gold-500 text-navy-950" : "bg-white/10 text-white/40"
-                }`}>
-                  {s}
-                </span>
-                <span className={`text-[10px] font-bold ${
-                  step >= s ? "text-white" : "text-white/40"
-                }`}>
-                  {s === 1 ? "Credentials" : "Fellowship"}
-                </span>
-              </div>
-            ))}
-          </div>
-        )}
-
-        {/* Step 1 Form */}
-        {step === 1 && (
-          <form onSubmit={handleNext} className="space-y-4">
-            <div>
-              <label className="block text-[10px] font-bold text-white/50 uppercase mb-1">Full Legal Name</label>
-              <Input
-                type="text"
-                placeholder="e.g. Adebayo Olamide"
-                value={name}
-                onChange={(e) => setName(e.target.value)}
-                required
-              />
-            </div>
-
-            <div>
-              <label className="block text-[10px] font-bold text-white/50 uppercase mb-1">Email Address</label>
-              <Input
-                type="email"
-                placeholder="e.g. member@cacchurch.ng"
-                value={email}
-                onChange={(e) => setEmail(e.target.value)}
-                required
-              />
-            </div>
-
-            <div>
-              <label className="block text-[10px] font-bold text-white/50 uppercase mb-1">Password</label>
-              <Input
-                type="password"
-                placeholder="••••••••"
-                value={password}
-                onChange={(e) => setPassword(e.target.value)}
-                required
-              />
-            </div>
-
-            <Button type="submit" variant="primary" fullWidth>
-              Next Step: Fellowship Details →
-            </Button>
-          </form>
-        )}
-
-        {/* Step 2 Form */}
-        {step === 2 && (
-          <form onSubmit={handleNext} className="space-y-4">
-            <div>
-              <label className="block text-[10px] font-bold text-white/50 uppercase mb-1">
-                Select Fellowship Department
-              </label>
-              <select
-                value={group}
-                onChange={(e) => setGroup(e.target.value)}
-                className="w-full h-10 px-3 rounded-xl border border-white/10 bg-[var(--navy-950)] text-white text-sm font-semibold outline-none focus:border-gold-500 transition-colors"
+        <div className="p-6 sm:p-8">
+          {/* Header */}
+          <div className="text-center mb-7">
+            <Link href="/" className="inline-flex items-center gap-2.5 mb-4 group">
+              <div
+                className="w-11 h-11 rounded-full flex items-center justify-center font-black text-xl shadow-lg group-hover:scale-110 transition-transform"
+                style={{
+                  background: "linear-gradient(135deg, #C9960C, #E5AA0E)",
+                  color: "#050d1a",
+                }}
               >
-                {Object.entries(portalConfig)
-                  .filter(([key]) => key !== "admin" && key !== "executives")
-                  .map(([key, val]) => (
-                    <option key={key} value={key} className="bg-[var(--navy-950)]">
-                      {val.emoji} {val.label} Fellowship ({val.ageRange})
-                    </option>
-                  ))}
-              </select>
-            </div>
-
-            <p className="text-[10px] text-white/40 leading-relaxed bg-white/5 border border-white/5 p-3 rounded-xl">
-              ⚠️ Note: Department placement is checked during validation. You will be automatically added to local welfare networks.
+                ✝
+              </div>
+              <span className="font-extrabold text-xl tracking-tight" style={{ color: "var(--color-text)" }}>
+                {siteConfig.shortName}
+              </span>
+            </Link>
+            <h1
+              className="text-2xl sm:text-3xl font-extrabold tracking-tight mb-1"
+              style={{ color: "var(--color-text)" }}
+            >
+              Join the Fellowship
+            </h1>
+            <p className="text-sm" style={{ color: "var(--color-text-muted)" }}>
+              Create your CAC digital congregation account
             </p>
-
-            <div className="flex gap-2">
-              <Button type="button" variant="outline" fullWidth onClick={() => setStep(1)}>
-                ← Back
-              </Button>
-              <Button type="submit" variant="primary" fullWidth disabled={loading}>
-                {loading ? "Creating Account..." : "Finalize Signup ✓"}
-              </Button>
-            </div>
-          </form>
-        )}
-
-        {/* Step 3: Success Screen */}
-        {step === 3 && (
-          <div className="text-center space-y-4 py-4 animate-scale-in">
-            <div className="w-16 h-16 rounded-full bg-emerald-500/20 border border-emerald-500/30 text-emerald-400 text-3xl flex items-center justify-center mx-auto">
-              ✓
-            </div>
-            <div>
-              <h3 className="text-lg font-bold text-white">Fellowship Verified!</h3>
-              <p className="text-xs text-white/60 mt-1">
-                Welcome, {name}. Your account is fully set up in the digital congregation.
-              </p>
-            </div>
-            <Button type="button" variant="primary" fullWidth onClick={handleFinalize}>
-              Enter Member Portal 🚀
-            </Button>
           </div>
-        )}
 
-        {/* Sign in redirect */}
-        {step < 3 && (
-          <p className="text-center text-xs font-semibold text-white/50 mt-6 pt-4 border-t border-white/5">
-            Already registered?{" "}
-            <Link href="/auth/login" className="text-gold-400 hover:underline">Log In</Link>
-          </p>
-        )}
+          {/* Step Progress */}
+          {step < 3 && (
+            <div className="flex items-center justify-center gap-0 mb-8">
+              {steps.filter(s => s.id < 3).map((s, i, arr) => (
+                <React.Fragment key={s.id}>
+                  <div className="flex flex-col items-center gap-1">
+                    <div
+                      className="w-8 h-8 rounded-full flex items-center justify-center text-xs font-bold transition-all duration-300"
+                      style={
+                        step >= s.id
+                          ? { background: "linear-gradient(135deg,#C9960C,#E5AA0E)", color: "#050d1a" }
+                          : { background: "var(--color-surface-raised)", color: "var(--color-text-faint)", border: "1.5px solid var(--color-border)" }
+                      }
+                    >
+                      {step > s.id ? "✓" : s.id}
+                    </div>
+                    <span
+                      className="text-[10px] font-bold uppercase tracking-wide"
+                      style={{ color: step >= s.id ? "var(--color-gold)" : "var(--color-text-faint)" }}
+                    >
+                      {s.label}
+                    </span>
+                  </div>
+                  {i < arr.length - 1 && (
+                    <div
+                      className="flex-1 h-0.5 mx-2 mb-5 transition-all duration-300"
+                      style={{
+                        background: step > s.id
+                          ? "linear-gradient(90deg,#C9960C,#E5AA0E)"
+                          : "var(--color-border)",
+                        maxWidth: "80px",
+                      }}
+                    />
+                  )}
+                </React.Fragment>
+              ))}
+            </div>
+          )}
+
+          {/* ── Step 1: Credentials ── */}
+          {step === 1 && (
+            <form onSubmit={handleNext} className="space-y-5">
+              {/* Full name */}
+              <div>
+                <label
+                  htmlFor="reg-name"
+                  className="block text-xs font-bold uppercase tracking-wide mb-1.5"
+                  style={{ color: "var(--color-text-muted)" }}
+                >
+                  Full Legal Name
+                </label>
+                <div className="relative">
+                  <span className="absolute left-3 top-1/2 -translate-y-1/2 text-base" style={{ color: "var(--color-text-muted)" }}>👤</span>
+                  <input
+                    id="reg-name"
+                    type="text"
+                    placeholder="e.g. Adebayo Olamide"
+                    value={name}
+                    onChange={e => setName(e.target.value)}
+                    required
+                    className="form-input pl-10 w-full"
+                    style={{ height: "2.75rem" }}
+                  />
+                </div>
+              </div>
+
+              {/* Email */}
+              <div>
+                <label
+                  htmlFor="reg-email"
+                  className="block text-xs font-bold uppercase tracking-wide mb-1.5"
+                  style={{ color: "var(--color-text-muted)" }}
+                >
+                  Email Address
+                </label>
+                <div className="relative">
+                  <span className="absolute left-3 top-1/2 -translate-y-1/2 text-base" style={{ color: "var(--color-text-muted)" }}>✉️</span>
+                  <input
+                    id="reg-email"
+                    type="email"
+                    placeholder="member@cacchurch.ng"
+                    value={email}
+                    onChange={e => setEmail(e.target.value)}
+                    required
+                    className="form-input pl-10 w-full"
+                    style={{ height: "2.75rem" }}
+                  />
+                </div>
+              </div>
+
+              {/* Password */}
+              <div>
+                <label
+                  htmlFor="reg-password"
+                  className="block text-xs font-bold uppercase tracking-wide mb-1.5"
+                  style={{ color: "var(--color-text-muted)" }}
+                >
+                  Password
+                </label>
+                <div className="relative">
+                  <span className="absolute left-3 top-1/2 -translate-y-1/2 text-base" style={{ color: "var(--color-text-muted)" }}>🔑</span>
+                  <input
+                    id="reg-password"
+                    type={showPass ? "text" : "password"}
+                    placeholder="Create a strong password"
+                    value={password}
+                    onChange={e => setPassword(e.target.value)}
+                    required
+                    className="form-input pl-10 pr-12 w-full"
+                    style={{ height: "2.75rem" }}
+                  />
+                  <button
+                    type="button"
+                    onClick={() => setShowPass(p => !p)}
+                    className="absolute right-3 top-1/2 -translate-y-1/2 text-xs font-bold px-2 py-0.5 rounded transition-colors"
+                    style={{ color: "var(--color-text-muted)" }}
+                    aria-label="Toggle password visibility"
+                  >
+                    {showPass ? "HIDE" : "SHOW"}
+                  </button>
+                </div>
+                {password.length > 0 && (
+                  <div className="mt-2 flex gap-1">
+                    {[1,2,3,4].map(n => (
+                      <div
+                        key={n}
+                        className="flex-1 h-1 rounded-full transition-all duration-300"
+                        style={{
+                          background: password.length >= n * 3
+                            ? n <= 2 ? "#ef4444" : n === 3 ? "#f59e0b" : "#10b981"
+                            : "var(--color-border)",
+                        }}
+                      />
+                    ))}
+                  </div>
+                )}
+              </div>
+
+              <Button type="submit" variant="primary" fullWidth size="lg">
+                Continue to Fellowship Details →
+              </Button>
+            </form>
+          )}
+
+          {/* ── Step 2: Fellowship ── */}
+          {step === 2 && (
+            <form onSubmit={handleNext} className="space-y-5">
+              <div>
+                <label
+                  htmlFor="reg-group"
+                  className="block text-xs font-bold uppercase tracking-wide mb-2"
+                  style={{ color: "var(--color-text-muted)" }}
+                >
+                  Select Fellowship Department
+                </label>
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 max-h-56 overflow-y-auto pr-1">
+                  {Object.entries(portalConfig)
+                    .filter(([key]) => key !== "admin" && key !== "executives")
+                    .map(([key, val]) => (
+                      <button
+                        key={key}
+                        type="button"
+                        onClick={() => setGroup(key)}
+                        className="flex items-center gap-3 p-3 rounded-xl text-left transition-all duration-200"
+                        style={{
+                          background: group === key ? "rgba(201,150,12,0.12)" : "var(--color-surface-raised)",
+                          border: group === key ? "1.5px solid rgba(201,150,12,0.6)" : "1.5px solid var(--color-border)",
+                          color: "var(--color-text)",
+                        }}
+                      >
+                        <span className="text-2xl">{val.emoji}</span>
+                        <div>
+                          <p className="text-sm font-bold" style={{ color: "var(--color-text)" }}>{val.label}</p>
+                          <p className="text-xs" style={{ color: "var(--color-text-muted)" }}>{val.ageRange}</p>
+                        </div>
+                        {group === key && (
+                          <span className="ml-auto text-xs font-bold" style={{ color: "var(--color-gold)" }}>✓</span>
+                        )}
+                      </button>
+                    ))}
+                </div>
+              </div>
+
+              <div
+                className="p-3 rounded-xl text-xs leading-relaxed"
+                style={{
+                  background: "rgba(201,150,12,0.06)",
+                  border: "1px solid rgba(201,150,12,0.2)",
+                  color: "var(--color-text-muted)",
+                }}
+              >
+                ⚠️ Department placement is verified. You&apos;ll be added to local welfare networks automatically.
+              </div>
+
+              <div className="flex gap-3">
+                <Button type="button" variant="outline" size="lg" onClick={() => setStep(1)}>
+                  ← Back
+                </Button>
+                <Button type="submit" variant="primary" size="lg" fullWidth disabled={loading}>
+                  {loading ? (
+                    <span className="flex items-center gap-2">
+                      <span className="w-4 h-4 border-2 border-current border-t-transparent rounded-full animate-spin" />
+                      Creating Account…
+                    </span>
+                  ) : "Finalize Signup ✓"}
+                </Button>
+              </div>
+            </form>
+          )}
+
+          {/* ── Step 3: Success ── */}
+          {step === 3 && (
+            <div className="text-center space-y-5 py-4 animate-scale-in">
+              <div
+                className="w-20 h-20 rounded-full flex items-center justify-center text-4xl mx-auto"
+                style={{
+                  background: "rgba(16,185,129,0.12)",
+                  border: "2px solid rgba(16,185,129,0.3)",
+                }}
+              >
+                ✓
+              </div>
+              <div>
+                <h2 className="text-2xl font-extrabold mb-1" style={{ color: "var(--color-text)" }}>
+                  Welcome, {name.split(" ")[0]}! 🎉
+                </h2>
+                <p className="text-sm" style={{ color: "var(--color-text-muted)" }}>
+                  Your fellowship account is ready. You&apos;re now part of the digital CAC congregation.
+                </p>
+              </div>
+              <Button type="button" variant="primary" size="lg" fullWidth onClick={handleFinalize}>
+                Enter Member Portal 🚀
+              </Button>
+            </div>
+          )}
+
+          {/* Footer link */}
+          {step < 3 && (
+            <p
+              className="text-center text-xs font-semibold mt-6 pt-5"
+              style={{
+                color: "var(--color-text-muted)",
+                borderTop: "1px solid var(--color-border)",
+              }}
+            >
+              Already registered?{" "}
+              <Link
+                href="/auth/login"
+                className="font-bold hover:underline"
+                style={{ color: "var(--color-gold)" }}
+              >
+                Log In
+              </Link>
+            </p>
+          )}
+        </div>
       </div>
     </div>
   );

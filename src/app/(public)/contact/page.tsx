@@ -2,7 +2,7 @@
 import React, { useState } from "react";
 import { siteConfig } from "@/config/site";
 import Button from "@/components/ui/Button";
-import Input from "@/components/ui/Input";
+import Input, { Textarea } from "@/components/ui/Input";
 
 export default function ContactPage() {
   const [name, setName] = useState("");
@@ -24,29 +24,29 @@ export default function ContactPage() {
   };
 
   return (
-    <div className="bg-[var(--navy-950)] text-white min-h-screen py-16 px-4 md:px-8 flex flex-col gap-12 animate-fade-in-up">
+    <div className="bg-[var(--color-bg)] text-[var(--color-text)] min-h-screen py-16 px-4 md:px-8 flex flex-col gap-12 animate-fade-in-up">
       {/* Header */}
       <div className="text-center max-w-2xl mx-auto flex flex-col gap-4">
-        <span className="text-xs font-bold uppercase tracking-widest text-gold-500">Contact Us</span>
-        <h1 className="text-3xl md:text-5xl font-extrabold tracking-tight">Get In Touch With CAC</h1>
-        <p className="text-sm text-white/70">Have questions about fellowship departments, welfare coordinates, or joining our services? Reach out today.</p>
+        <span className="text-xs font-bold uppercase tracking-widest text-[var(--color-gold)]">Contact Us</span>
+        <h1 className="text-3xl md:text-5xl font-extrabold tracking-tight text-[var(--color-text)]">Get In Touch With CAC</h1>
+        <p className="text-sm text-[var(--color-text-muted)]">Have questions about fellowship departments, welfare coordinates, or joining our services? Reach out today.</p>
       </div>
 
       <div className="max-w-5xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-8 w-full items-start">
         {/* Info Left */}
         <div className="space-y-6">
-          <div className="rounded-2xl border border-white/5 bg-white/5 p-6 space-y-4">
-            <h3 className="font-bold text-lg text-white">Fellowship Service Times</h3>
-            <ul className="space-y-2 text-xs md:text-sm text-white/70 list-disc list-inside">
+          <div className="rounded-2xl border border-[var(--color-border)] bg-[var(--color-surface)] p-6 space-y-4 shadow-sm">
+            <h3 className="font-bold text-lg text-[var(--color-text)]">Fellowship Service Times</h3>
+            <ul className="space-y-2 text-xs md:text-sm text-[var(--color-text-muted)] list-disc list-inside">
               {siteConfig.serviceTimes.map((time, i) => (
                 <li key={i}>{time}</li>
               ))}
             </ul>
           </div>
 
-          <div className="rounded-2xl border border-white/5 bg-white/5 p-6 space-y-4">
-            <h3 className="font-bold text-lg text-white">Contact Direct Coordinates</h3>
-            <div className="space-y-3 text-xs md:text-sm text-white/70">
+          <div className="rounded-2xl border border-[var(--color-border)] bg-[var(--color-surface)] p-6 space-y-4 shadow-sm">
+            <h3 className="font-bold text-lg text-[var(--color-text)]">Contact Direct Coordinates</h3>
+            <div className="space-y-3 text-xs md:text-sm text-[var(--color-text-muted)]">
               <div className="flex items-center gap-2">
                 <span>📍</span>
                 <span>{siteConfig.churchAddress}</span>
@@ -64,16 +64,16 @@ export default function ContactPage() {
         </div>
 
         {/* Contact Form Right */}
-        <div className="bg-[var(--navy-900)] border border-white/5 p-6 rounded-3xl shadow-xl flex flex-col gap-4 w-full">
+        <div className="bg-[var(--color-surface)] border border-[var(--color-border)] p-6 rounded-3xl shadow-xl flex flex-col gap-4 w-full">
           <div>
-            <h3 className="font-bold text-white text-base">Inquiry Desk Form</h3>
-            <p className="text-xs text-white/50">Submit your feedback, inquiry, or question securely.</p>
+            <h3 className="font-bold text-[var(--color-text)] text-base">Inquiry Desk Form</h3>
+            <p className="text-xs text-[var(--color-text-muted)]">Submit your feedback, inquiry, or question securely.</p>
           </div>
 
           <form onSubmit={handleSubmit} className="space-y-4">
             <div>
-              <label className="block text-[10px] font-bold text-white/50 uppercase mb-1">Your Full Name</label>
               <Input
+                label="Your Full Name"
                 type="text"
                 placeholder="e.g. Bisi Adeleke"
                 value={name}
@@ -83,8 +83,8 @@ export default function ContactPage() {
             </div>
 
             <div>
-              <label className="block text-[10px] font-bold text-white/50 uppercase mb-1">Email Address</label>
               <Input
+                label="Email Address"
                 type="email"
                 placeholder="e.g. adeleke@example.com"
                 value={email}
@@ -94,14 +94,12 @@ export default function ContactPage() {
             </div>
 
             <div>
-              <label className="block text-[10px] font-bold text-white/50 uppercase mb-1">Message Inquiry</label>
-              <textarea
+              <Textarea
+                label="Message Inquiry"
                 placeholder="Type your message details here..."
                 value={msg}
                 onChange={(e) => setMsg(e.target.value)}
                 required
-                rows={4}
-                className="w-full p-3 rounded-xl border border-white/10 bg-[var(--navy-950)] text-white text-sm font-semibold outline-none focus:border-gold-500 transition-colors placeholder:text-white/20"
               />
             </div>
 

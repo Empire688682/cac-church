@@ -6,7 +6,7 @@ export default function ContributionCard({ contribution }: { contribution: Contr
     <div>
       <p>{contribution.type}</p>
       <p>{formatNGN(contribution.amount)}</p>
-      <span>{contribution.status}</span>
+      <span>{contribution.verified ? "Verified" : "Pending"}</span>
     </div>
   );
 }
