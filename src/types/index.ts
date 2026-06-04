@@ -39,6 +39,10 @@ export interface Contribution {
   receiptUrl?: string;
   verified: boolean;
   group: PortalRole;
+  title?: string;
+  description?: string;
+  createdAt?: string;
+  updatedAt?: string;
 }
 
 export interface AttendanceRecord {

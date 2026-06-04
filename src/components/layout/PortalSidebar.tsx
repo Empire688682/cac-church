@@ -1,12 +1,11 @@
-"use client";
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { portalConfig, getPortalNav } from "@/config/site";
 import type { PortalRole } from "@/config/site";
 import { cn } from "@/lib/utils/cn";
 import Avatar from "@/components/ui/Avatar";
-import { getMockUserByRole } from "@/lib/mock/data";
+import { getMockUserByRole, mockUsers } from "@/lib/mock/data";
 
 // Lucide-like inline SVG icons
 const icons: Record<string, React.FC<{ className?: string }>> = {
@@ -89,6 +88,14 @@ const icons: Record<string, React.FC<{ className?: string }>> = {
       <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
     </svg>
   ),
+  LayoutTemplate: ({ className }) => (
+    <svg className={className} fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+      <rect x="3" y="3" width="18" height="5" rx="1"/>
+      <rect x="3" y="11" width="7" height="10" rx="1"/>
+      <rect x="13" y="11" width="8" height="4" rx="1"/>
+      <rect x="13" y="18" width="8" height="3" rx="1"/>
+    </svg>
+  ),
 };
 
 interface PortalSidebarProps {
@@ -99,32 +106,43 @@ export default function PortalSidebar({ role }: PortalSidebarProps) {
   const pathname   = usePathname();
   const navItems   = getPortalNav(role);
   const cfg        = portalConfig[role];
-  const user       = getMockUserByRole(role);
   const [collapsed, setCollapsed] = useState(false);
+  const [activeUser, setActiveUser] = useState(() => getMockUserByRole(role));
+
+  useEffect(() => {
+    const match = document.cookie.match(/(?:^|; )cac_session_user_id=([^;]*)/);
+    const id = match ? match[1] : "";
+    const found = mockUsers.find(u => u.id === id);
+    if (found) {
+      setActiveUser(found);
+    } else {
+      setActiveUser(getMockUserByRole(role));
+    }
+  }, [role]);
 
   return (
     <>
       {/* Desktop Sidebar */}
       <aside
         className={cn(
-          "hidden lg:flex flex-col h-screen sticky top-0 bg-[var(--navy-900)] border-r border-white/5 transition-all duration-300 z-20",
+          "hidden lg:flex flex-col h-screen sticky top-0 bg-[var(--navy-900)] border-r border-[var(--color-border)] transition-all duration-300 z-20",
           collapsed ? "w-16" : "w-60"
         )}
       >
         {/* Logo */}
-        <div className="flex items-center gap-3 px-4 h-16 border-b border-white/5 shrink-0">
+        <div className="flex items-center gap-3 px-4 h-16 border-b border-[var(--color-border)] shrink-0">
           <div className="w-8 h-8 rounded-full bg-gradient-to-br from-gold-400 to-gold-600 flex items-center justify-center text-navy-900 font-black text-sm shrink-0">
             ✝
           </div>
           {!collapsed && (
             <div className="min-w-0">
-              <div className="text-white font-bold text-sm truncate">CAC Portal</div>
-              <div className="text-white/40 text-[10px] uppercase tracking-wider truncate">{cfg.label} Dashboard</div>
+              <div className="text-[var(--color-text)] font-bold text-sm truncate">CAC Portal</div>
+              <div className="text-[var(--color-text-muted)] text-[10px] uppercase tracking-wider truncate">{cfg.label} Dashboard</div>
             </div>
           )}
           <button
             onClick={() => setCollapsed(c => !c)}
-            className={cn("ml-auto text-white/40 hover:text-white transition-colors shrink-0", collapsed && "mx-auto")}
+            className={cn("text-[var(--color-text-muted)] hover:text-[var(--color-text)] transition-colors shrink-0 ml-auto", collapsed && "mx-auto")}
             aria-label="Toggle sidebar"
           >
             {collapsed ? <icons.Menu className="w-4 h-4" /> : <icons.X className="w-4 h-4" />}
@@ -133,10 +151,14 @@ export default function PortalSidebar({ role }: PortalSidebarProps) {
 
         {/* Role badge */}
         {!collapsed && (
-          <div className="px-4 py-3 border-b border-white/5 shrink-0">
+          <div className="px-4 py-3 border-b border-[var(--color-border)] shrink-0">
             <span
-              className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold text-white"
-              style={{ background: cfg.bgFrom + "33", border: `1px solid ${cfg.bgFrom}55` }}
+              className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold"
+              style={{
+                background: cfg.color + "15",
+                border: `1px solid ${cfg.color}35`,
+                color: cfg.color === "#0A1628" ? "var(--color-text)" : cfg.color
+              }}
             >
               <span>{cfg.emoji}</span> {cfg.label}
             </span>
@@ -155,7 +177,7 @@ export default function PortalSidebar({ role }: PortalSidebarProps) {
                 className={cn("sidebar-nav-item", isActive && "active", collapsed && "justify-center px-0")}
                 title={collapsed ? item.label : undefined}
               >
-                {Icon && <Icon className="w-4.5 h-4.5 shrink-0 w-5 h-5" />}
+                {Icon && <Icon className="w-5 h-5 shrink-0" />}
                 {!collapsed && <span className="flex-1 truncate">{item.label}</span>}
                 {!collapsed && item.badge && (
                   <span className="bg-red-500 text-white text-[10px] font-bold rounded-full px-1.5 py-0.5 min-w-[18px] text-center">
@@ -168,17 +190,17 @@ export default function PortalSidebar({ role }: PortalSidebarProps) {
         </nav>
 
         {/* User widget */}
-        <div className={cn("border-t border-white/5 p-3 shrink-0", collapsed && "flex justify-center")}>
+        <div className={cn("border-t border-[var(--color-border)] p-3 shrink-0", collapsed && "flex justify-center")}>
           {collapsed ? (
-            <Avatar name={user.name} role={role} size="sm" />
+            <Avatar name={activeUser.name} role={role} size="sm" />
           ) : (
             <div className="flex items-center gap-3">
-              <Avatar name={user.name} role={role} size="sm" />
+              <Avatar name={activeUser.name} role={role} size="sm" />
               <div className="min-w-0 flex-1">
-                <p className="text-white text-sm font-semibold truncate">{user.name}</p>
-                <p className="text-white/40 text-xs truncate capitalize">{role}</p>
+                <p className="text-[var(--color-text)] text-sm font-semibold truncate">{activeUser.name}</p>
+                <p className="text-[var(--color-text-muted)] text-xs truncate capitalize">{activeUser.role}</p>
               </div>
-              <Link href="/auth/login" className="text-white/30 hover:text-red-400 transition-colors" title="Sign out">
+              <Link href="/auth/login" className="text-[var(--color-text-subtle)] hover:text-red-500 transition-colors" title="Sign out">
                 <icons.LogOut className="w-4 h-4" />
               </Link>
             </div>

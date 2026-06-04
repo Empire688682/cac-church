@@ -148,7 +148,8 @@ export function getPortalNav(role: PortalRole): SidebarNavItem[] {
     items.push({ label: "Reports",   href: `${base}/reports`,   icon: "BarChart3" });
   }
   if (role === "admin") {
-    items.push({ label: "Settings",  href: `${base}/settings`,  icon: "Settings" });
+    items.push({ label: "CMS",       href: `${base}/cms`,      icon: "LayoutTemplate", badge: "NEW" });
+    items.push({ label: "Settings",  href: `${base}/settings`, icon: "Settings" });
   }
   return items;
 }

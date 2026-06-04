@@ -17,6 +17,7 @@ import { formatNaira } from "@/lib/utils/currency";
 import { formatDate } from "@/lib/utils/date";
 import { requirePortalAccess } from "@/lib/auth/guards";
 import DashboardCharts from "@/components/ui/DashboardCharts";
+import ContentFeed from "@/components/ui/ContentFeed";
 
 interface PageProps {
   params: Promise<{ group: string }>;
@@ -222,7 +223,7 @@ export default async function PortalDashboardPage({ params }: PageProps) {
         <div className="lg:col-span-2 rounded-2xl border border-[var(--color-border)] bg-[var(--color-surface)] p-5 flex flex-col gap-4">
           <div className="flex items-center justify-between">
             <div>
-              <h3 className="font-bold text-[var(--color-text)]">Announcements</h3>
+              <h3 className="font-bold text-[var(--color-text)]">Announcements & Updates</h3>
               <p className="text-xs text-[var(--color-text-muted)]">Recent updates and announcements for you</p>
             </div>
             <Link
@@ -233,34 +234,7 @@ export default async function PortalDashboardPage({ params }: PageProps) {
             </Link>
           </div>
 
-          <div className="flex flex-col gap-3 divide-y divide-white/5">
-            {groupAnnouncements.slice(0, 3).map((ann, i) => (
-              <div key={ann.id} className={cn("pt-3 flex gap-3 items-start", i === 0 && "pt-0 border-none")}>
-                <div className="w-8 h-8 rounded-full bg-white/5 border border-white/10 flex items-center justify-center text-sm shrink-0">
-                  📢
-                </div>
-                <div className="min-w-0 flex-1">
-                  <div className="flex flex-wrap items-center gap-1.5">
-                    <span className={`text-[10px] font-bold uppercase px-1.5 py-0.5 rounded ${
-                      ann.priority === "urgent"
-                        ? "bg-red-500/10 text-red-500 border border-red-500/25 animate-pulse"
-                        : ann.priority === "high"
-                        ? "bg-amber-500/10 text-amber-500 border border-amber-500/25"
-                        : "bg-blue-500/10 text-blue-500 border border-blue-500/25"
-                    }`}>
-                      {ann.priority}
-                    </span>
-                    <span className="text-[10px] text-[var(--color-text-subtle)]">{formatDate(ann.publishedAt)}</span>
-                  </div>
-                  <h4 className="text-sm font-bold text-[var(--color-text)] mt-1 truncate">{ann.title}</h4>
-                  <p className="text-xs text-[var(--color-text-muted)] mt-0.5 line-clamp-2 leading-relaxed">{ann.body}</p>
-                </div>
-              </div>
-            ))}
-            {groupAnnouncements.length === 0 && (
-              <p className="text-xs text-[var(--color-text-muted)] text-center py-6">No active announcements</p>
-            )}
-          </div>
+          <ContentFeed maxItems={5} />
         </div>
 
         {/* Upcoming Events */}

@@ -18,11 +18,43 @@ export default function AnnouncementsPage({ params }: PageProps) {
   const [activeTab, setActiveTab] = useState<"all" | "General" | "Event" | "Finance" | "Notice">("all");
 
   useEffect(() => {
-    // Filter announcements targeting this group or "all"
-    const list = mockAnnouncements.filter(
-      (a) => a.targetGroups === "all" || (Array.isArray(a.targetGroups) && a.targetGroups.includes(role))
-    );
-    setAnnouncements(list);
+    async function load() {
+      const list = mockAnnouncements.filter(
+        (a) => a.targetGroups === "all" || (Array.isArray(a.targetGroups) && a.targetGroups.includes(role))
+      );
+
+      try {
+        const res = await fetch("/api/content/feed");
+        if (res.ok) {
+          const data = await res.json();
+          const dynamicList: Announcement[] = (data.feed ?? []).map((c: any) => {
+            let category: "General" | "Event" | "Finance" | "Notice" = "General";
+            if (c.type === "notification" || c.type === "system_message") category = "Notice";
+            else if (c.type === "event") category = "Event";
+            else if (c.type === "contribution_update") category = "Finance";
+
+            return {
+              id: c.id,
+              title: c.title,
+              body: c.body,
+              priority: c.priority === "urgent" ? "urgent" : c.priority === "high" ? "high" : "normal",
+              category,
+              publishedAt: c.publishDate,
+              authorName: "System Admin",
+              authorRole: "CMS Administrator",
+              isRead: false,
+            };
+          });
+
+          setAnnouncements([...dynamicList, ...list]);
+          return;
+        }
+      } catch {
+        // fallback
+      }
+      setAnnouncements(list);
+    }
+    load();
   }, [role]);
 
   const tabs: ("all" | "General" | "Event" | "Finance" | "Notice")[] = [

@@ -1,12 +1,19 @@
 import { redirect } from "next/navigation";
 import type { PortalRole } from "@/types";
+import { cookies } from "next/headers";
+import { readDb } from "../db/localDb";
 
-// Demo session returning a mock administrator bypass to allow viewing any role
-async function getSession() {
+export async function getSession() {
+  const cookieStore = await cookies();
+  const sessionUserId = cookieStore.get("cac_session_user_id")?.value;
+
+  const db = readDb();
+  const user = db.users.find((u) => u.id === sessionUserId) || db.users.find((u) => u.id === "u1") || db.users[0];
+
   return {
-    userId: "demo-user-id",
-    portalGroup: "youth" as PortalRole,
-    role: "admin" as PortalRole, // admin role bypasses portalGroup checks
+    userId: user.id,
+    portalGroup: user.role as PortalRole,
+    role: user.role as PortalRole,
   };
 }
 
@@ -17,7 +24,11 @@ export async function requireAuth() {
 
 export async function requirePortalAccess(group: PortalRole) {
   const session = await requireAuth();
-  // Bypass checks for smooth demo navigation
+  // If the user is admin, allow them to view any portal dashboard smoothly.
+  // Otherwise, if the group route doesn't match the user's role, redirect to their role dashboard.
+  if (session.role !== "admin" && session.portalGroup !== group) {
+    redirect(`/portal/${session.portalGroup}`);
+  }
   return {
     ...session,
     portalGroup: group,
@@ -26,6 +37,9 @@ export async function requirePortalAccess(group: PortalRole) {
 
 export async function requireRole(role: PortalRole) {
   const session = await requireAuth();
+  if (session.role !== "admin" && session.role !== role) {
+    redirect(`/portal/${session.portalGroup}`);
+  }
   return {
     ...session,
     role,

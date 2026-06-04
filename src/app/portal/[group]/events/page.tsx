@@ -18,11 +18,53 @@ export default function EventsPage({ params }: PageProps) {
   const [events, setEvents] = useState<ChurchEvent[]>([]);
 
   useEffect(() => {
-    // Filter events for this group
-    const list = mockEvents.filter(
-      (e) => e.targetGroups === "all" || (Array.isArray(e.targetGroups) && e.targetGroups.includes(role))
-    );
-    setEvents(list);
+    async function load() {
+      const list = mockEvents.filter(
+        (e) => e.targetGroups === "all" || (Array.isArray(e.targetGroups) && e.targetGroups.includes(role))
+      );
+
+      try {
+        const res = await fetch("/api/content/feed");
+        if (res.ok) {
+          const data = await res.json();
+          const dynamicEvents: ChurchEvent[] = (data.feed ?? [])
+            .filter((c: any) => c.type === "event")
+            .map((c: any) => {
+              const eventDateStr = c.scheduledFor || c.publishDate || new Date().toISOString();
+              let eventTime = "6:00 PM";
+              try {
+                eventTime = new Date(eventDateStr).toLocaleTimeString("en-US", {
+                  hour: "numeric",
+                  minute: "2-digit",
+                  hour12: true,
+                });
+              } catch {}
+
+              return {
+                id: c.id,
+                title: c.title,
+                description: c.body,
+                date: eventDateStr,
+                endDate: eventDateStr,
+                time: eventTime,
+                venue: "CAC Main Auditorium",
+                category: "Special Fellowship",
+                targetGroups: c.targetType === "all" ? "all" : [role],
+                rsvpCount: 0,
+                maxAttendees: 150,
+                isRsvped: false,
+              };
+            });
+
+          setEvents([...dynamicEvents, ...list]);
+          return;
+        }
+      } catch {
+        // fallback
+      }
+      setEvents(list);
+    }
+    load();
   }, [role]);
 
   const handleToggleRsvp = (id: string) => {
