@@ -80,58 +80,7 @@ export default function HomePage() {
         <div className="absolute bottom-1/4 right-1/3 text-gold-500/5 text-5xl animate-float delay-300 select-none">✝</div>
 
         <div className="container-app relative z-10 pt-28 pb-20">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-center">
-
-            {/* ── Left column: Church info card ── */}
-            <div className="order-2 lg:order-1 animate-fade-in-up delay-200">
-              <div className="relative rounded-3xl overflow-hidden border border-white/10 bg-white/5 backdrop-blur-sm p-8 flex flex-col gap-6">
-                {/* Gold accent bar */}
-                <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-gold-500 via-gold-300 to-gold-600" />
-
-                {/* Cross icon */}
-                <div className="w-16 h-16 rounded-2xl bg-gradient-to-br from-gold-400 to-gold-600 flex items-center justify-center text-navy-900 text-3xl font-black shadow-gold">
-                  ✝
-                </div>
-
-                <div>
-                  <h2 className="text-2xl font-black text-white mb-1">Christ Apostolic Church</h2>
-                  <p className="text-white/60 text-sm leading-relaxed">
-                    A Spirit-filled community rooted in faith, love, and God&apos;s transforming power —
-                    reaching souls and building lives for over 90 years.
-                  </p>
-                </div>
-
-                {/* Service schedule */}
-                <div className="space-y-2.5">
-                  <p className="text-xs font-bold text-gold-400 uppercase tracking-widest">Service Schedule</p>
-                  {[
-                    { day: "Sunday",    time: "7:00 AM & 10:30 AM", label: "Worship Service" },
-                    { day: "Wednesday", time: "6:00 PM",            label: "Bible Study"     },
-                    { day: "Friday",    time: "6:00 PM",            label: "Prayer Night"    },
-                  ].map(s => (
-                    <div key={s.day} className="flex items-center justify-between py-2.5 border-b border-white/8 last:border-0">
-                      <div>
-                        <span className="text-white font-semibold text-sm">{s.day}</span>
-                        <span className="text-white/40 text-xs ml-2">{s.label}</span>
-                      </div>
-                      <span className="text-gold-300 text-sm font-bold">{s.time}</span>
-                    </div>
-                  ))}
-                </div>
-
-                {/* Quick stats */}
-                <div className="grid grid-cols-3 gap-3 pt-2">
-                  {churchStats.slice(0, 3).map(s => (
-                    <div key={s.label} className="text-center bg-white/5 rounded-xl p-3">
-                      <div className="text-xl font-black text-gradient-gold">
-                        <Counter value={s.value} suffix={s.suffix} />
-                      </div>
-                      <p className="text-[10px] text-white/50 mt-0.5 uppercase tracking-wide">{s.label}</p>
-                    </div>
-                  ))}
-                </div>
-              </div>
-            </div>
+          <div>
 
             {/* ── Right column: Headline + CTA ── */}
             <div className="order-1 lg:order-2">
